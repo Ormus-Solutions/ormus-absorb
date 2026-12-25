@@ -32,6 +32,8 @@
 
 A Claude Code skill that extracts the non-obvious knowledge from a session — intent, vision, domain rules, architectural decisions, stakeholder context — and writes it to a structured memory store that future sessions can read.
 
+Install it with one line: see [Install](#install).
+
 ## Why
 
 Claude sessions teach you things the code can't. Why a project exists. Who the stakeholders are. The rule that governs an undocumented edge case. The reason a particular architectural choice was made. Without a place to put that knowledge, it evaporates the moment context clears.
@@ -40,14 +42,31 @@ Claude sessions teach you things the code can't. Why a project exists. Who the s
 
 ## Install
 
+One line, as a Claude Code plugin:
+
 ```bash
-git clone https://github.com/HermeticOrmus/ormus-absorb ~/.claude/skills/absorb
+claude plugin install ormus-absorb --marketplace Ormus-Solutions/ormus-absorb
 ```
 
-Or as a Claude Code plugin:
+This adds the repo as a marketplace and installs its one plugin. The skill is then listed as `ormus-absorb:absorb`.
+
+The same in two steps:
 
 ```bash
-claude plugin marketplace add HermeticOrmus/ormus-absorb
+claude plugin marketplace add Ormus-Solutions/ormus-absorb
+claude plugin install ormus-absorb@ormus-absorb
+```
+
+Or with the [skills CLI](https://skills.sh/docs), which copies the skill to `~/.claude/skills/absorb`:
+
+```bash
+npx skills add Ormus-Solutions/ormus-absorb -g -a claude-code -y
+```
+
+Fallback, by hand:
+
+```bash
+git clone https://github.com/Ormus-Solutions/ormus-absorb ~/.claude/skills/absorb
 ```
 
 Restart Claude Code so the skill registry picks it up.
