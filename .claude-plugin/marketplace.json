@@ -1,0 +1,14 @@
+{
+  "name": "ormus-absorb",
+  "description": "The absorb skill for Claude Code, as a single-plugin marketplace.",
+  "owner": {
+    "name": "Ormus.Solutions"
+  },
+  "plugins": [
+    {
+      "name": "ormus-absorb",
+      "source": "./",
+      "description": "Distill what a Claude session taught you into persistent memory. The learning ritual."
+    }
+  ]
+}
